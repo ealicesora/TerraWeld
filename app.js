@@ -146,7 +146,7 @@
       const thumbnail = $('img', button);
       imageTitle.textContent = button.dataset.diagramTitle;
       dialogImage.alt = thumbnail.alt;
-      dialogImage.src = thumbnail.src;
+      dialogImage.src = thumbnail.currentSrc || thumbnail.src;
       imageDialog.showModal();
       imageDialog.scrollTop = 0;
       imageDialog.scrollLeft = 0;
