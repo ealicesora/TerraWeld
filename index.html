@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#174c40">
+  <meta name="description" content="TerraWeld reconstructs persistent 3D Gaussian worlds from imperfect generated views. Explore our scene walkthroughs, reconstruction method, and evaluation results.">
+  <meta property="og:title" content="TerraWeld: Persistent 3D Worlds from Imperfect Generated Views">
+  <meta property="og:description" content="From imperfect generated views to a shared 3D world that preserves structure and detail.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://ealicesora.github.io/TerraWeld/">
+  <meta property="og:url" content="https://ealicesora.github.io/TerraWeld/">
+  <meta property="og:image" content="https://ealicesora.github.io/TerraWeld/assets/temple.webp">
+  <meta property="og:image:alt" content="Sunlight over the reconstructed Underwater Temple scene">
+  <title>TerraWeld: Persistent 3D Worlds from Imperfect Generated Views</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=12">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-mark" viewBox="0 0 32 32"><path d="m16 2 13 7.5v13L16 30 3 22.5v-13L16 2Z"/><path d="m3 9.5 13 7.7 13-7.7M16 17.2V30M9.5 5.7l13 7.5v12.9"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8l-5-5Z"/><path d="M14 3v6h5M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Main navigation">
+      <a class="wordmark" href="#"><svg class="brand-mark"><use href="#i-mark"/></svg><span>TerraWeld</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="#overview">Overview</a><a href="#worlds">Worlds</a><a href="#method">Method</a><a href="#results">Results</a>
+      </div>
+      <a class="nav-paper" href="#paper"><svg aria-hidden="true"><use href="#i-layers"/></svg>Resources</a>
+      <button class="menu-button icon-button" id="menuButton" aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero wide-shell" aria-labelledby="paperTitle">
+      <div class="hero-frame">
+        <video id="heroVideo" class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/temple.webp" aria-label="A camera moving through the reconstructed Underwater Temple scene"><source src="assets/temple.mp4" type="video/mp4"></video>
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <p class="eyebrow light"><span class="eyebrow-line"></span> A world beyond the input views</p>
+          <h1 id="paperTitle"><span class="project-name">TerraWeld</span><span class="paper-subtitle">Persistent 3D Worlds from<br>Imperfect Generated Views</span></h1>
+          <p class="hero-description">Build a shared 3D world.<br>Preserve its structure. Weld in the details.</p>
+          <div class="hero-actions">
+            <a class="button button-white" href="#worlds"><svg aria-hidden="true"><use href="#i-play"/></svg>Explore the worlds</a>
+            <div class="resource-group" role="group" aria-label="Research resources">
+              <button class="resource" data-resource="paper" type="button" disabled>
+                <span><svg aria-hidden="true"><use href="#i-file"/></svg>Paper</span>
+                <small>Coming soon</small>
+              </button>
+              <button class="resource" data-resource="supplementary" type="button" disabled>
+                <span><svg aria-hidden="true"><use href="#i-layers"/></svg>Supplementary</span>
+                <small>Coming soon</small>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="hero-bottom">
+          <p>Direct renderings from the reconstructed 3D scene</p>
+          <div class="hero-controls">
+            <div class="scene-switcher" role="group" aria-label="Choose a hero scene">
+              <button data-hero="waterfall" aria-pressed="false">Waterfall</button>
+              <button data-hero="temple" class="is-active" aria-pressed="true">Temple</button>
+              <button data-hero="coast" aria-pressed="false">Coast</button>
+            </div>
+            <button id="heroPlayback" class="hero-playback icon-button" aria-label="Pause background video"><svg><use href="#i-pause"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="credits shell" id="authors" aria-label="Authors and affiliations">
+      <div class="authors">
+        <a href="https://openreview.net/profile?id=~Yuning_Gong1" target="_blank" rel="noopener" aria-describedby="equal-contribution">Yuning Gong<sup>1,2<span aria-hidden="true">,*</span></sup></a>
+        <a href="https://openreview.net/profile?id=~Chenjie_Cao1" target="_blank" rel="noopener" aria-describedby="equal-contribution">Chenjie Cao<sup>2<span aria-hidden="true">,*</span></sup></a>
+        <a href="https://openreview.net/profile?id=~Tengfei_Wang1" target="_blank" rel="noopener" aria-describedby="corresponding-authors">Tengfei Wang<sup>2<span aria-hidden="true">,†</span></sup></a>
+        <a href="https://openreview.net/profile?id=~Yisu_Zhang1" target="_blank" rel="noopener">Yisu Zhang<sup>2</sup></a>
+        <a href="https://openreview.net/profile?id=~Xuhui_Zuo1" target="_blank" rel="noopener">Xuhui Zuo<sup>2</sup></a>
+        <a href="https://openreview.net/profile?id=~Junta_Wu1" target="_blank" rel="noopener">Junta Wu<sup>2</sup></a>
+        <a href="https://openreview.net/profile?id=~Zhenwei_Wang1" target="_blank" rel="noopener">Zhenwei Wang<sup>2</sup></a>
+        <a href="https://openreview.net/profile?id=~Yuanyuan_Gao3" target="_blank" rel="noopener">Yuanyuan Gao<sup>3</sup></a>
+        <a href="https://openreview.net/profile?id=~Yangfu_Li3" target="_blank" rel="noopener">Yangfu Li<sup>2,5</sup></a>
+        <a href="https://openreview.net/profile?id=~Hao_Yu27" target="_blank" rel="noopener">Hao Yu<sup>2,4</sup></a>
+        <a href="https://openreview.net/profile?id=~Yanci_Zhang3" target="_blank" rel="noopener" aria-describedby="corresponding-authors">Yanci Zhang<sup>1<span aria-hidden="true">,†</span></sup></a>
+        <a href="https://openreview.net/profile?id=~Chunchao_Guo1" target="_blank" rel="noopener" aria-describedby="corresponding-authors">Chunchao Guo<sup>2<span aria-hidden="true">,†</span></sup></a>
+      </div>
+      <div class="affiliations"><span><sup>1</sup>Sichuan University</span><span><sup>2</sup>Tencent</span><span><sup>3</sup>The Hong Kong University of Science and Technology</span><span><sup>4</sup>Zhejiang University</span><span><sup>5</sup>East China Normal University</span></div>
+      <p class="author-notes">
+        <span id="equal-contribution"><span aria-hidden="true">*</span> Equal contribution</span>
+        <span id="corresponding-authors"><span aria-hidden="true">†</span> Corresponding authors</span>
+      </p>
+    </section>
+
+    <section class="section shell" id="overview" aria-labelledby="introTitle">
+      <div class="intro">
+        <div class="intro-heading"><p class="eyebrow">The idea</p><h2 id="introTitle">Generated views.<br><span class="serif-accent">A persistent world.</span></h2></div>
+        <div class="intro-copy"><p class="lead">Beautiful generated images do not always agree in 3D. TerraWeld turns those imperfect views into a shared Gaussian scene that can be explored and revisited.</p><p>We first build a coherent geometric scaffold, then initialize surface-aligned Gaussians. A reference-conditioned restoration model recovers local details, and location-wise optimization welds those details into the same 3D world.</p><div class="research-facts"><div><strong>50</strong><span>scenes evaluated</span></div><div><strong>1-step</strong><span>rendering restoration</span></div><div><strong>620</strong><span>Gaussian updates</span></div></div></div>
+      </div>
+      <section class="refinement-section" id="refinement-comparison" aria-labelledby="refinementTitle">
+        <h2 id="refinementTitle">Why restore before refining?</h2>
+        <p class="figure-explanation">Generated views can disagree about the same surface. Fitting their pixels directly can leave doubled edges and blurred textures. TerraWeld uses nearby generated views to guide restoration, then uses the restored panorama to refine the shared 3D scene.</p>
+        <figure class="method-figure">
+          <button class="diagram-button" type="button" data-diagram-title="Direct optimization and reference-guided refinement" aria-label="Enlarge the refinement comparison diagram">
+            <img src="assets/reference-guided-refinement.png" width="1842" height="952" alt="Direct optimization uses generated views as pixel targets, producing ghosting and blur. TerraWeld uses nearby generated views to guide restoration, stitches the restored views into a panorama, and refines the Gaussians to produce a sharper, more consistent scene." loading="lazy" decoding="async">
+            <span class="expand-label"><svg aria-hidden="true"><use href="#i-expand"/></svg>Enlarge diagram</span>
+          </button>
+          <figcaption>Look at the white fence on the right. The individual posts are clearer after reference-guided refinement.</figcaption>
+        </figure>
+      </section>
+    </section>
+
+    <section class="gallery-section section" id="worlds" aria-labelledby="worldsTitle"><div class="shell">
+      <div class="section-heading"><div><p class="eyebrow">A change of scenery</p><h2 id="worldsTitle">One representation.<br>Many places to explore.</h2></div><div><p class="gallery-note">18 reconstructed worlds.<br>Select a scene to play its walkthrough.</p><div class="filters" role="group" aria-label="Filter scene gallery"><button class="is-active" data-filter="all" aria-pressed="true">All worlds</button><button data-filter="outdoor" aria-pressed="false">Outdoors</button><button data-filter="indoor" aria-pressed="false">Interiors</button></div></div></div>
+      <div class="world-grid" id="worldGrid">
+        <button class="world-card" data-category="outdoor" data-scene="temple" data-video="temple" data-title="Underwater Temple"><span class="world-visual"><img src="assets/temple.webp" alt="An underwater temple surrounded by blue water and atmospheric light" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/temple.mp4" aria-hidden="true"></video><span class="world-play"><svg><use href="#i-play"/></svg></span><span class="world-kind">Imagined world</span></span><span class="world-caption"><strong>Underwater Temple</strong><span>Beyond the everyday</span></span></button>
+        <button class="world-card" data-category="outdoor" data-scene="waterfall" data-video="waterfall" data-title="Waterfall Landscape"><span class="world-visual"><img src="assets/waterfall.webp" alt="Waterfalls and a winding river between green cliffs" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/waterfall.mp4" aria-hidden="true"></video><span class="world-play"><svg><use href="#i-play"/></svg></span><span class="world-kind">Outdoor world</span></span><span class="world-caption"><strong>Waterfall Landscape</strong><span>Painterly landscapes</span></span></button>
+        <button class="world-card" data-category="indoor" data-scene="office" data-video="office" data-title="Overgrown Office"><span class="world-visual"><img src="assets/office.webp" alt="An abandoned office with sunlight and vegetation around desks" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/office.mp4" aria-hidden="true"></video><span class="world-play"><svg><use href="#i-play"/></svg></span><span class="world-kind">Interior world</span></span><span class="world-caption"><strong>Overgrown Office</strong><span>Nature reclaims a room</span></span></button>
+        <button class="world-card" data-category="outdoor" data-scene="cherry" data-video="cherry" data-title="Cherry Blossom Walk"><span class="world-visual"><img src="assets/cherry.webp" alt="A wooden walkway lined by pink cherry trees and a Japanese garden" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/cherry.mp4" aria-hidden="true"></video><span class="world-play"><svg><use href="#i-play"/></svg></span><span class="world-kind">Outdoor world</span></span><span class="world-caption"><strong>Cherry Blossom Walk</strong><span>A path through the blossoms</span></span></button>
+        <button class="world-card" data-category="indoor" data-scene="clockwork" data-video="clockwork" data-title="Clockwork Atrium"><span class="world-visual"><img src="assets/clockwork.webp" alt="A tall clockwork atrium with bridges and book-lined balconies" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/clockwork.mp4" aria-hidden="true"></video><span class="world-play"><svg><use href="#i-play"/></svg></span><span class="world-kind">Interior world</span></span><span class="world-caption"><strong>Clockwork Atrium</strong><span>Bridges, clocks, and warm light</span></span></button>
+        <button class="world-card" data-category="outdoor" data-scene="western" data-video="western" data-title="Western Railway Town"><span class="world-visual"><img src="assets/western.webp" alt="A western desert town with wooden buildings and a railway" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/western.mp4" aria-hidden="true"></video><span class="world-play"><svg><use href="#i-play"/></svg></span><span class="world-kind">Outdoor world</span></span><span class="world-caption"><strong>Western Railway Town</strong><span>Follow the railway through town</span></span></button>
+        <button class="world-card" data-category="outdoor" data-scene="coast" data-video="coast" data-title="Coastal Canyon"><span class="world-visual"><img src="assets/coast.webp" alt="A coastal canyon with warm red rock formations" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/coast.mp4" aria-hidden="true"></video><span class="world-play"><svg><use href="#i-play"/></svg></span><span class="world-kind">Outdoor world</span></span><span class="world-caption"><strong>Coastal Canyon</strong><span>Along the coastline</span></span></button>
+        <button class="world-card" data-category="indoor" data-scene="tearoom" data-video="tearoom" data-title="Sunlit Tea Room"><span class="world-visual"><img src="assets/tearoom.webp" alt="A sunlit tea room with warm wooden architectural details" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/tearoom.mp4" aria-hidden="true"></video><span class="world-play"><svg><use href="#i-play"/></svg></span><span class="world-kind">Interior world</span></span><span class="world-caption"><strong>Sunlit Tea Room</strong><span>A quieter point of view</span></span></button>
+        <button class="world-card" data-category="outdoor" data-scene="lagoon" data-video="lagoon" data-title="Tropical Lagoon"><span class="world-visual"><img src="assets/lagoon.webp" alt="A bright turquoise lagoon bordered by cliffs and stone ruins" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/lagoon.mp4" aria-hidden="true"></video><span class="world-play"><svg><use href="#i-play"/></svg></span><span class="world-kind">Outdoor world</span></span><span class="world-caption"><strong>Tropical Lagoon</strong><span>Turquoise water and ancient stone</span></span></button>
+        <button class="world-card" data-category="indoor" data-scene="bakery" data-video="bakery" data-title="Bakery"><span class="world-visual"><img src="assets/bakery.webp" alt="A reconstructed bakery with warm light and interior details" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/bakery.mp4" aria-hidden="true"></video><span class="world-play"><svg><use href="#i-play"/></svg></span><span class="world-kind">Interior world</span></span><span class="world-caption"><strong>Bakery</strong><span>Step into the neighborhood bakery</span></span></button>
+        <button class="world-card" data-category="indoor" data-scene="greenhouse" data-video="greenhouse" data-title="Overgrown Greenhouse"><span class="world-visual"><img src="assets/greenhouse.webp" alt="Plants fill a greenhouse under a curved glass roof" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/greenhouse.mp4" aria-hidden="true"></video><span class="world-play"><svg><use href="#i-play"/></svg></span><span class="world-kind">Interior world</span></span><span class="world-caption"><strong>Overgrown Greenhouse</strong><span>A garden under glass</span></span></button>
+        <button class="world-card" data-category="indoor" data-scene="arcade" data-video="arcade" data-title="Stone Arcade"><span class="world-visual"><img src="assets/arcade.webp" alt="A sunlit vaulted stone hall with arches and tall windows" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/arcade.mp4" aria-hidden="true"></video><span class="world-play"><svg><use href="#i-play"/></svg></span><span class="world-kind">Interior world</span></span><span class="world-caption"><strong>Stone Arcade</strong><span>Light across vaulted stone</span></span></button>
+        <button class="world-card" data-category="outdoor" data-scene="blue-courtyard" data-video="blue-courtyard" data-title="Blue Courtyard"><span class="world-visual"><img src="assets/blue-courtyard.webp" alt="A blue courtyard with arched niches and terracotta paving" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/blue-courtyard.mp4" aria-hidden="true"></video><span class="world-play"><svg><use href="#i-play"/></svg></span><span class="world-kind">Outdoor world</span></span><span class="world-caption"><strong>Blue Courtyard</strong><span>Color, shade, and open sky</span></span></button>
+        <button class="world-card" data-category="indoor" data-scene="observatory" data-video="observatory" data-title="Starlit Observatory"><span class="world-visual"><img src="assets/observatory.webp" alt="A wood-lined observatory with a large circular window onto a starry sky" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/observatory.mp4" aria-hidden="true"></video><span class="world-play"><svg><use href="#i-play"/></svg></span><span class="world-kind">Interior world</span></span><span class="world-caption"><strong>Starlit Observatory</strong><span>A window onto the night</span></span></button>
+        <button class="world-card" data-category="indoor" data-scene="library" data-video="library" data-title="Fireside Library"><span class="world-visual"><img src="assets/library.webp" alt="A library with bookshelves, a fireplace, and large windows" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/library.mp4" aria-hidden="true"></video><span class="world-play"><svg><use href="#i-play"/></svg></span><span class="world-kind">Interior world</span></span><span class="world-caption"><strong>Fireside Library</strong><span>Books, firelight, and a winter view</span></span></button>
+        <button class="world-card" data-category="outdoor" data-scene="cottage" data-video="cottage" data-title="Cottage Garden"><span class="world-visual"><img src="assets/cottage.webp" alt="A flower-lined path leading to a small cottage among trees" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/cottage.mp4" aria-hidden="true"></video><span class="world-play"><svg><use href="#i-play"/></svg></span><span class="world-kind">Outdoor world</span></span><span class="world-caption"><strong>Cottage Garden</strong><span>A cottage at the end of the path</span></span></button>
+        <button class="world-card" data-category="outdoor" data-scene="snow" data-video="snow" data-title="Snowy Village"><span class="world-visual"><img src="assets/snow.webp" alt="A snowy village square with illuminated windows and a decorated tree" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/snow.mp4" aria-hidden="true"></video><span class="world-play"><svg><use href="#i-play"/></svg></span><span class="world-kind">Outdoor world</span></span><span class="world-caption"><strong>Snowy Village</strong><span>Warm windows on a winter evening</span></span></button>
+        <button class="world-card" data-category="outdoor" data-scene="meadow" data-video="meadow" data-title="Wildflower Meadow"><span class="world-visual"><img src="assets/meadow.webp" alt="A path winding through a colorful wildflower meadow beneath trees" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/meadow.mp4" aria-hidden="true"></video><span class="world-play"><svg><use href="#i-play"/></svg></span><span class="world-kind">Outdoor world</span></span><span class="world-caption"><strong>Wildflower Meadow</strong><span>Walk into the open landscape</span></span></button>
+      </div><p class="sr-only" aria-live="polite" id="galleryStatus">Showing 18 worlds.</p>
+    </div></section>
+
+    <section class="detail-section section shell" aria-labelledby="detailTitle"><div class="detail-copy"><p class="eyebrow">Look closer</p><h2 id="detailTitle">The details<br><span class="serif-accent">belong in 3D.</span></h2><p>Restoring a view is only part of the problem. TerraWeld fits restored targets back into the shared Gaussian scene, so the recovered details become part of its representation.</p><p class="muted">Drag across the same camera view to inspect the scene before and after refinement.</p></div><div class="comparison-wrap"><div class="comparison" id="comparison" style="--reveal:50%"><img class="comparison-after" src="assets/after.webp" alt="The refined market scene with clearer awning stripes and shop details" loading="lazy"><img class="comparison-before" src="assets/before.webp" alt="The same market view before scene refinement" loading="lazy"><div class="comparison-label before-label">Before refinement</div><div class="comparison-label after-label">After refinement</div><div class="comparison-line"><span>‹ ›</span></div><input id="comparisonRange" type="range" min="0" max="100" value="50" aria-label="Reveal the view before refinement"></div><div class="comparison-caption"><span>Same scene, same camera</span><span>Drag to compare</span></div></div></section>
+
+    <section class="method-section section" id="method" aria-labelledby="methodTitle">
+      <div class="shell">
+        <div class="method-overview">
+          <div class="section-heading"><div><p class="eyebrow">How TerraWeld works</p><h2 id="methodTitle">Build the scaffold.<br>Weld in the world.</h2></div></div>
+          <p class="figure-explanation">TerraAlign aligns the input depths while keeping camera poses fixed, and TerraInit uses those depths to initialize surface-aligned Gaussians. At each selected location, TerraFix restores six rendered views. 3D Spot-Welding assembles them into a panorama and uses it to refine the same Gaussians.</p>
+          <figure class="method-figure">
+            <button class="diagram-button" id="expandDiagram" type="button" data-diagram-title="TerraWeld method overview" aria-label="Enlarge the TerraWeld method diagram">
+              <img src="assets/method.webp" width="2136" height="891" alt="TerraWeld method: depth alignment, Gaussian initialization, single-step restoration, and location-wise scene welding" loading="lazy">
+              <span class="expand-label"><svg aria-hidden="true"><use href="#i-expand"/></svg>Enlarge diagram</span>
+            </button>
+            <figcaption>The market close-ups show the same novel view before and after refinement. Look at the awning stripes and shop sign.</figcaption>
+          </figure>
+        </div>
+        <div class="method-interactive"><div class="method-tabs" role="tablist" aria-label="TerraWeld method components"><button class="is-active" id="tab-align" role="tab" aria-selected="true" aria-controls="methodPanel" data-method="align"><span class="method-token">TA</span><span>TerraAlign<small>Coordinate the geometry</small></span></button><button id="tab-init" role="tab" aria-selected="false" aria-controls="methodPanel" data-method="init" tabindex="-1"><span class="method-token">TI</span><span>TerraInit<small>Initialize the Gaussians</small></span></button><button id="tab-restore" role="tab" aria-selected="false" aria-controls="methodPanel" data-method="restore" tabindex="-1"><span class="method-token">TF</span><span>TerraFix<small>Restore the rendered views</small></span></button><button id="tab-weld" role="tab" aria-selected="false" aria-controls="methodPanel" data-method="weld" tabindex="-1"><span class="method-token">SW</span><span>3D Spot-Welding<small>Consolidate details locally</small></span></button></div><div id="methodPanel" class="method-panel" role="tabpanel" aria-labelledby="tab-align" tabindex="0"><p class="method-kicker" id="methodKicker">A coherent geometric scaffold</p><h3 id="methodHeadline">Align surfaces across imperfect views.</h3><p id="methodDescription">TerraAlign uses dense image correspondences to jointly correct camera-Z depths with patch-wise scale and shift fields. Local shape and normal constraints preserve the scaffold while the supplied camera poses stay fixed.</p><div class="method-tags" id="methodTags"><span>Patch-wise depth alignment</span><span>Fixed camera poses</span></div></div></div>
+      </div>
+    </section>
+
+    <section class="results-section section shell" id="results" aria-labelledby="resultsTitle"><div class="section-heading"><div><p class="eyebrow">Measured on the same worlds</p><h2 id="resultsTitle">Construction and exploration.</h2></div></div><div class="results-toolbar"><div class="results-tabs" role="tablist" aria-label="Evaluation tracks"><button class="is-active" role="tab" aria-selected="true" data-results="panorama" id="result-panorama" aria-controls="resultsPanel">Panoramic views</button><button role="tab" aria-selected="false" data-results="perspective" id="result-perspective" aria-controls="resultsPanel" tabindex="-1">Perspective views</button></div><span class="results-context">50 scenes · scene-weighted means</span></div><p class="scroll-note" hidden>Scroll horizontally to see all metrics →</p><div class="table-scroll" tabindex="0" id="resultsPanel" role="tabpanel" aria-labelledby="result-panorama"><table id="resultsTable"><caption class="sr-only">Panoramic reconstruction at held-out validation views</caption><thead><tr><th scope="col">Method</th><th scope="col">PSNR ↑</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th><th scope="col">MUSIQ ↑</th></tr></thead><tbody><tr><th scope="row">WRT</th><td>18.09</td><td>0.4847</td><td>0.4783</td><td>43.69</td></tr><tr><th scope="row">VGGT-X</th><td>12.92</td><td>0.3391</td><td>0.6777</td><td>36.84</td></tr><tr><th scope="row">GSFixer</th><td>18.79</td><td>0.5133</td><td>0.3900</td><td>49.60</td></tr><tr><th scope="row">WRT + WM2</th><td>18.39</td><td>0.4827</td><td>0.4415</td><td>45.69</td></tr><tr><th scope="row">VGGT-X + WM2</th><td>18.93</td><td>0.4903</td><td>0.3926</td><td>48.31</td></tr><tr class="ours"><th scope="row">TerraWeld <span>Ours</span></th><td>21.04</td><td>0.5921</td><td>0.2674</td><td>55.70</td></tr></tbody></table></div><p class="table-note" id="resultsNote">Panoramic-track validation uses six held-out panorama centers per scene. PSNR, SSIM, and LPIPS measure agreement with generated validation images; MUSIQ measures visual quality. WM2 variants share camera-conditioned initial depths.</p><div class="comparison-feature"><div><p class="eyebrow">A common camera path</p><h3>Compare the journey.</h3><p>Watch different reconstruction methods along the same route through the market, reading room, or windmill village.</p></div><div class="comparison-videos"><button data-video="comparison-market" data-title="Method comparison · Market Square"><img src="assets/comparison-market.webp" alt="Four reconstruction methods compared along the market camera path" loading="lazy"><span><svg><use href="#i-play"/></svg>Market square</span></button><button data-video="comparison-library" data-title="Method comparison · The Reading Room"><img src="assets/comparison-library.webp" alt="Four reconstruction methods compared along the reading-room camera path" loading="lazy"><span><svg><use href="#i-play"/></svg>The reading room</span></button><button data-video="comparison-windmill" data-title="Method comparison · Windmill Village"><img src="assets/comparison-windmill.webp" alt="Four reconstruction methods compared along the windmill-village camera path" loading="lazy"><span><svg><use href="#i-play"/></svg>Windmill village</span></button></div></div></section>
+
+    <section class="paper-section section" id="paper" aria-labelledby="readTitle"><div class="shell paper-layout"><div><p class="eyebrow">Project resources</p><h2 id="readTitle">TerraWeld</h2><p class="paper-section-subtitle">Persistent 3D Worlds from<br>Imperfect Generated Views</p><div class="paper-actions">
+            <div class="resource-group" role="group" aria-label="Research resources">
+              <button class="resource" data-resource="paper" type="button" disabled>
+                <span><svg aria-hidden="true"><use href="#i-file"/></svg>Paper</span>
+                <small>Coming soon</small>
+              </button>
+              <button class="resource" data-resource="supplementary" type="button" disabled>
+                <span><svg aria-hidden="true"><use href="#i-layers"/></svg>Supplementary</span>
+                <small>Coming soon</small>
+              </button>
+            </div>
+          </div></div><div class="citation-block"><div class="citation-header"><span>BibTeX</span><button id="copyCitation"><svg><use href="#i-copy"/></svg><span>Copy citation</span></button></div><pre><code id="citation">@misc{gong2026terraweld,
+  title={{TerraWeld}: Persistent {3D} Worlds
+    from Imperfect Generated Views},
+  author={Gong, Yuning and Cao, Chenjie and
+    Wang, Tengfei and Zhang, Yisu and
+    Zuo, Xuhui and Wu, Junta and
+    Wang, Zhenwei and Gao, Yuanyuan and
+    Li, Yangfu and Yu, Hao and
+    Zhang, Yanci and Guo, Chunchao},
+  year={2026}
+}</code></pre><p class="sr-only" id="copyStatus" aria-live="polite"></p></div></div></section>
+  </main>
+
+  <footer class="footer shell"><a class="wordmark" href="#"><svg class="brand-mark"><use href="#i-mark"/></svg><span>TerraWeld</span></a><p>One shared world. Details worth revisiting.</p><a href="#main">Back to top</a></footer>
+
+  <dialog class="media-dialog" id="mediaDialog" aria-labelledby="mediaTitle"><div class="dialog-heading"><h2 id="mediaTitle">TerraWeld</h2><button class="icon-button" id="closeMedia" aria-label="Close video"><svg><use href="#i-close"/></svg></button></div><video id="modalVideo" controls playsinline preload="none"></video><p>A camera path through a single 3D Gaussian scene.</p></dialog>
+  <dialog class="image-dialog" id="imageDialog" aria-labelledby="imageTitle"><div class="dialog-heading"><h2 id="imageTitle">TerraWeld method overview</h2><button class="icon-button" id="closeDiagram" aria-label="Close diagram"><svg><use href="#i-close"/></svg></button></div><img alt=""></dialog>
+  <script src="app.js?v=12" defer></script>
+</body>
+</html>
