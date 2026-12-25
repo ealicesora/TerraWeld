@@ -107,16 +107,16 @@
       </div>
       <section class="refinement-section" id="refinement-comparison" aria-labelledby="refinementTitle">
         <h2 id="refinementTitle">Why restore before refining?</h2>
-        <p class="figure-explanation">Generated views can disagree on the outline of a branch or the curve of a boat. Fitting their pixels directly can blur those edges. TerraWeld uses nearby views as references to restore six renderings at each location, then refines the same Gaussian scene for ten steps before moving on.</p>
+        <p class="figure-explanation">Generated views can disagree on where a window frame ends or where the marks on a clock face fall. Fitting their pixels directly can blur those edges. TerraWeld uses nearby views as references to restore six renderings at each location, then refines the same Gaussian scene for ten steps before moving on.</p>
         <figure class="method-figure">
           <button class="diagram-button" type="button" data-diagram-title="Direct RGB fitting and TerraWeld" aria-label="Enlarge the refinement comparison diagram">
             <picture>
-              <source media="(max-width: 700px)" srcset="assets/canal-mobile.webp" width="1360" height="2152">
-              <img src="assets/canal-refinement.webp" width="2848" height="2092" alt="Two renderings of the same canal. With TerraWeld on the right, the willow branches and the ribs of the boat canopy are more distinct than with direct RGB fitting on the left." loading="lazy" decoding="async">
+              <source media="(max-width: 700px)" srcset="assets/square-mobile.webp" width="1360" height="2152">
+              <img src="assets/square-refinement.webp" width="2848" height="2092" alt="Two views of the same clock tower square. The window frame and the markings on the clock face are sharper with TerraWeld on the right than with direct RGB fitting on the left." loading="lazy" decoding="async">
             </picture>
             <span class="expand-label"><svg aria-hidden="true"><use href="#i-expand"/></svg>Enlarge diagram</span>
           </button>
-          <figcaption>Compare the fork in the willow branches (A) and the ribs of the boat canopy (B). Both methods start from the same Gaussians and use 620 updates.</figcaption>
+          <figcaption>Compare the window frame on the blue building (A) and the marks on the clock face (B). Both methods start from the same Gaussians and use 620 updates.</figcaption>
         </figure>
       </section>
     </section>
