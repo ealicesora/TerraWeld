@@ -2,22 +2,6 @@
   'use strict';
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-  // Fill in each public URL when that resource is released. Empty entries stay disabled.
-  const resourceUrls = {
-    paper: '',
-    supplementary: ''
-  };
-  $$('button[data-resource]').forEach(button => {
-    const url = resourceUrls[button.dataset.resource];
-    if (!url) return;
-    const link = document.createElement('a');
-    link.className = button.className;
-    link.href = url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.append($('span', button));
-    button.replaceWith(link);
-  });
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const hero = $('#heroVideo');
   const playback = $('#heroPlayback');

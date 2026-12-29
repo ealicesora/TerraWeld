@@ -14,7 +14,7 @@
   <meta property="og:image:alt" content="Sunlight over the reconstructed Underwater Temple scene">
   <title>TerraWeld: Persistent 3D Worlds from Imperfect Generated Views</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -52,16 +52,7 @@
           <p class="hero-description">Build a shared 3D world.<br>Preserve its structure. Weld in the details.</p>
           <div class="hero-actions">
             <a class="button button-white" href="#worlds"><svg aria-hidden="true"><use href="#i-play"/></svg>Explore the worlds</a>
-            <div class="resource-group" role="group" aria-label="Research resources">
-              <button class="resource" data-resource="paper" type="button" disabled>
-                <span><svg aria-hidden="true"><use href="#i-file"/></svg>Paper</span>
-                <small>Coming soon</small>
-              </button>
-              <button class="resource" data-resource="supplementary" type="button" disabled>
-                <span><svg aria-hidden="true"><use href="#i-layers"/></svg>Supplementary</span>
-                <small>Coming soon</small>
-              </button>
-            </div>
+            <a class="button button-glass" href="https://ealicesora.github.io/TerraWeld/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-file"/></svg>Paper</a>
           </div>
         </div>
         <div class="hero-bottom">
@@ -167,16 +158,7 @@
     <section class="results-section section shell" id="results" aria-labelledby="resultsTitle"><div class="section-heading"><div><p class="eyebrow">Measured on the same worlds</p><h2 id="resultsTitle">Construction and exploration.</h2></div></div><div class="results-toolbar"><div class="results-tabs" role="tablist" aria-label="Evaluation tracks"><button class="is-active" role="tab" aria-selected="true" data-results="panorama" id="result-panorama" aria-controls="resultsPanel">Panoramic views</button><button role="tab" aria-selected="false" data-results="perspective" id="result-perspective" aria-controls="resultsPanel" tabindex="-1">Perspective views</button></div><span class="results-context">50 scenes · scene-weighted means</span></div><p class="scroll-note" hidden>Scroll horizontally to see all metrics →</p><div class="table-scroll" tabindex="0" id="resultsPanel" role="tabpanel" aria-labelledby="result-panorama"><table id="resultsTable"><caption class="sr-only">Panoramic reconstruction at held-out validation views</caption><thead><tr><th scope="col">Method</th><th scope="col">PSNR ↑</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th><th scope="col">MUSIQ ↑</th></tr></thead><tbody><tr><th scope="row">WRT</th><td>18.09</td><td>0.4847</td><td>0.4783</td><td>43.69</td></tr><tr><th scope="row">VGGT-X</th><td>12.92</td><td>0.3391</td><td>0.6777</td><td>36.84</td></tr><tr><th scope="row">GSFixer</th><td>18.79</td><td>0.5133</td><td>0.3900</td><td>49.60</td></tr><tr><th scope="row">WRT + WM2</th><td>18.39</td><td>0.4827</td><td>0.4415</td><td>45.69</td></tr><tr><th scope="row">VGGT-X + WM2</th><td>18.93</td><td>0.4903</td><td>0.3926</td><td>48.31</td></tr><tr class="ours"><th scope="row">TerraWeld <span>Ours</span></th><td>21.04</td><td>0.5921</td><td>0.2674</td><td>55.70</td></tr></tbody></table></div><p class="table-note" id="resultsNote">Panoramic-track validation uses six held-out panorama centers per scene. PSNR, SSIM, and LPIPS measure agreement with generated validation images; MUSIQ measures visual quality. WM2 variants share camera-conditioned initial depths.</p><div class="comparison-feature"><div><p class="eyebrow">A common camera path</p><h3>Compare the journey.</h3><p>Watch different reconstruction methods along the same route through the market, reading room, or windmill village.</p></div><div class="comparison-videos"><button data-video="comparison-market" data-title="Method comparison · Market Square"><img src="assets/comparison-market.webp" alt="Four reconstruction methods compared along the market camera path" loading="lazy"><span><svg><use href="#i-play"/></svg>Market square</span></button><button data-video="comparison-library" data-title="Method comparison · The Reading Room"><img src="assets/comparison-library.webp" alt="Four reconstruction methods compared along the reading-room camera path" loading="lazy"><span><svg><use href="#i-play"/></svg>The reading room</span></button><button data-video="comparison-windmill" data-title="Method comparison · Windmill Village"><img src="assets/comparison-windmill.webp" alt="Four reconstruction methods compared along the windmill-village camera path" loading="lazy"><span><svg><use href="#i-play"/></svg>Windmill village</span></button></div></div></section>
 
     <section class="paper-section section" id="paper" aria-labelledby="readTitle"><div class="shell paper-layout"><div><p class="eyebrow">Project resources</p><h2 id="readTitle">TerraWeld</h2><p class="paper-section-subtitle">Persistent 3D Worlds from<br>Imperfect Generated Views</p><div class="paper-actions">
-            <div class="resource-group" role="group" aria-label="Research resources">
-              <button class="resource" data-resource="paper" type="button" disabled>
-                <span><svg aria-hidden="true"><use href="#i-file"/></svg>Paper</span>
-                <small>Coming soon</small>
-              </button>
-              <button class="resource" data-resource="supplementary" type="button" disabled>
-                <span><svg aria-hidden="true"><use href="#i-layers"/></svg>Supplementary</span>
-                <small>Coming soon</small>
-              </button>
-            </div>
+            <a class="button button-green" href="https://ealicesora.github.io/TerraWeld/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-file"/></svg>Paper</a>
           </div></div><div class="citation-block"><div class="citation-header"><span>BibTeX</span><button id="copyCitation"><svg><use href="#i-copy"/></svg><span>Copy citation</span></button></div><pre><code id="citation">@misc{gong2026terraweld,
   title={{TerraWeld}: Persistent {3D} Worlds
     from Imperfect Generated Views},
@@ -194,6 +176,6 @@
 
   <dialog class="media-dialog" id="mediaDialog" aria-labelledby="mediaTitle"><div class="dialog-heading"><h2 id="mediaTitle">TerraWeld</h2><button class="icon-button" id="closeMedia" aria-label="Close video"><svg><use href="#i-close"/></svg></button></div><video id="modalVideo" controls playsinline preload="none"></video><p>A camera path through a single 3D Gaussian scene.</p></dialog>
   <dialog class="image-dialog" id="imageDialog" aria-labelledby="imageTitle"><div class="dialog-heading"><h2 id="imageTitle">TerraWeld method overview</h2><button class="icon-button" id="closeDiagram" aria-label="Close diagram"><svg><use href="#i-close"/></svg></button></div><img alt=""></dialog>
-  <script src="app.js?v=13" defer></script>
+  <script src="app.js?v=14" defer></script>
 </body>
 </html>

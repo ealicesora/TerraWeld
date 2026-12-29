@@ -78,62 +78,21 @@
   .comparison-videos svg { flex-shrink: 0; }
 }
 
-/* Resource availability is displayed on each control, including on touch screens. */
-.hero-actions { align-items: stretch; }
-.resource-group { display: flex; gap: 9px; }
-.resource {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  min-height: 57px;
-  padding: 8px 15px;
-  border-radius: 8px;
-  border: 1px solid #cad9cf;
-  color: #375546;
-  background: #ffffffa6;
-  line-height: 1.25;
-  font-size: 14px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.resource:disabled { cursor: default; opacity: 1; -webkit-text-fill-color: currentColor; }
-.resource > span { display: flex; align-items: center; gap: 6px; }
-.resource svg { width: 16px; height: 16px; }
-.resource small { font-size: 11px; font-weight: 450; color: #586d61; }
-.hero .resource {
-  color: #f2f7f4;
-  background: #09261f80;
-  border-color: #ffffff59;
-  backdrop-filter: blur(10px);
-}
-.hero .resource small { color: #d3e1d9; }
 @media (max-width: 950px) {
   .paper-layout { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
-  .hero-actions { flex-direction: column; align-items: flex-start; gap: 14px; }
   .hero-frame { height: auto; }
-  .resource-group { width: min(100%, 280px); display: grid; grid-template-columns: 1fr 1.42fr; gap: 7px; }
-  .paper-actions { width: 100%; }
-  .resource { padding: 8px 3px; font-size: 13px; }
-  .resource > span { gap: 4px; }
-  .resource svg { height: 14px; width: 14px; }
-  .resource small { font-size: 10.5px; }
 }
 @media (max-width: 389px) {
-  .resource-group { gap: 5px; grid-template-columns: 1fr 1.42fr; }
-  .resource { font-size: 12px; padding-inline: 1px; }
-  .resource small { font-size: 10px; }
   .nav { gap: 8px; }
   .nav-paper { padding-inline: 11px; font-size: 13px; }
   .nav-paper svg { display: none; }
   .hero-content { padding-top: 40px; padding-bottom: 94px; }
 }
 
-.resource-group a.resource:hover { border-color: currentColor; text-decoration: underline; }
 @media (max-width: 359px) {
+  .hero-actions .button { padding-inline: 8px; }
   .hero-content .paper-subtitle { font-size: 21px; }
   .hero-content .eyebrow { font-size: 9px; }
 }
